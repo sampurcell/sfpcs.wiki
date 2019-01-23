@@ -12,11 +12,11 @@ This will hopeful make coding faster, less painful, more fun as your application
 
 ## Things to Consider
 
-### **Adding a new service, library or functionality.**
+### **Adding a new service, library or functionality**
 
 *In the future, will it be relative easy to add this new service, or incorporate this new npm package or add this new service to what's already there?*
 
-#### Examples:
+#### Examples
 
 * Caching to a new layer of the application
     * GraphQL
@@ -88,11 +88,11 @@ This will hopeful make coding faster, less painful, more fun as your application
 
 **Could you add all these things to many different app environments with configurations that were a little different from each other?**
 
-### **Removing an existing service, package or functionality.**
+### **Removing an existing service, package or functionality**
 
 *In the future, would removing this service be painful? Are my dependencies managed well so I can remove one without too much issues if it is not maintained anymore?*
 
-#### Examples:
+#### Examples
 
 * Remove REST API
     * Want to use only GraphQL from now on
@@ -106,7 +106,7 @@ This will hopeful make coding faster, less painful, more fun as your application
     * Babel and Webpack are overkill going back to approved JS browser features. Can I remove them safely?
     * Hate npm want to remove it in favor of yarn which is already installed..
 
-### **Replacing an existing service, package or functionality with a different one.**
+### **Replacing an existing service, package or functionality with a different one**
 
 *In the future, how hard would it be to swap out a service/methodology/library with a different or slicker one?*
 
@@ -186,90 +186,90 @@ Use something like [GRASP](https://en.wikipedia.org/wiki/GRASP_(object-oriented_
 
 Consider every layer of the application:
 
-    #### * Data access layer (persistance layer)
+#### Data access layer (persistance layer)
 
-        Logging, networking, data persistance and other services required to support the business logic layer.
+Logging, networking, data persistance and other services required to support the business logic layer.
 
-        ##### Responsibilities
+##### Responsibilities
 
-            * // @todo - Fill this in
+    * // @todo - Fill this in
 
-    #### * Business logic layer (BLL, domain layer)
+#### Business logic layer (BLL, domain layer)
 
-        Encoding real-world business rules that determine how data can be created, stored, accessed and changed. Doesn't rely on any particular technology like Sequelize or React. Uses business models that product and dev are both familiar with.
+Encoding real-world business rules that determine how data can be created, stored, accessed and changed. Doesn't rely on any particular technology like Sequelize or React. Uses business models that product and dev are both familiar with.
 
-        ##### Responsibilities
+##### Responsibilities
 
-            * // @todo fill this in
+    * // @todo fill this in
 
-    #### * Application layer (service layer or GRASP controller layer)
+#### Application layer (service layer or GRASP controller layer)
 
-        This layer will handle the business logic layer talking with client. It sits closest to the user outside of presentation.
+This layer will handle the business logic layer talking with client. It sits closest to the user outside of presentation.
 
-        ##### Responsibilities
+##### Responsibilities
 
-            * // todo fill this in
+    * // @todo - Fill this in
 
-    #### * Presentation layer (view layer, DOM layer, UI layer)
+#### Presentation layer (view layer, DOM layer, UI layer)
 
-        Handles the UI, user interactions on the client side mostly (unless its *Isomorphic*)
+Handles the UI, user interactions on the client side mostly (unless its *Isomorphic*)
 
-        ##### Responsibilities
+##### Responsibilities
 
-            * //todo fill this in.
+    * // @todo - Fill this in.
 
 **TL;DR**: *Would it be easy to add/remove/modify/swap this part?* The answer should be as close to **YES** for all of them as possible. Create API between your classes and models also between the different layers of the application.
 
-### Additional Resources:
+### Additional Resources
 
-#### * [12-factor app](https://12factor.net/)
+#### [12-factor app](https://12factor.net/)
 
-    A methodology for building software as a service. There are twelve points on the checklist:
+A methodology for building software as a service. There are twelve points on the checklist:
 
-        1. **Codebase**
-            One codebase tracked in revision control, many deploys.
-        2. **Dependencies**
-            Explicitly declare and isolate dependencies.
-        3. **Config**
-            Store config in the environment
-        4. **Backing services**
-            Treat backing services as attached resources
-        5. **Build, release, run**
-            Strictly separate build and run stages
-        6. **Processes**
-            Execute the app as one or more stateless processes
-        7. **Port binding**
-            Export services via port binding
-        8. **Concurrency**
-            Scale out via the process model
-        9. **Disposability**
-            Maximize robustness with fast startup and graceful shutdown
-        10. **Dev/prod parity**
-            Keep development, staging, and production as similar as possible
-        11. **Logs**
-            Treat logs as event streams
-        12. **Admin processes**
-            Run admin/management tasks as one-off processes
+    1. **Codebase**
+        One codebase tracked in revision control, many deploys.
+    2. **Dependencies**
+        Explicitly declare and isolate dependencies.
+    3. **Config**
+        Store config in the environment
+    4. **Backing services**
+        Treat backing services as attached resources
+    5. **Build, release, run**
+        Strictly separate build and run stages
+    6. **Processes**
+        Execute the app as one or more stateless processes
+    7. **Port binding**
+        Export services via port binding
+    8. **Concurrency**
+        Scale out via the process model
+    9. **Disposability**
+        Maximize robustness with fast startup and graceful shutdown
+    10. **Dev/prod parity**
+        Keep development, staging, and production as similar as possible
+    11. **Logs**
+        Treat logs as event streams
+    12. **Admin processes**
+        Run admin/management tasks as one-off processes
     
-#### * [Practical Object Oriented Design in Ruby (pdf)](https://github.com/mattswann/wdi_resources/blob/master/ebooks/Ruby/Practical%20Object-Oriented%20Design%20in%20Ruby%20(POODR).pdf)
+#### [Practical Object Oriented Design in Ruby (pdf)](https://github.com/mattswann/wdi_resources/blob/master/ebooks/Ruby/Practical%20Object-Oriented%20Design%20in%20Ruby%20(POODR).pdf)
 
-    A great resource for refreshing your knowledge on best practices when writing object-oriented code.
+A great resource for refreshing your knowledge on best practices when writing object-oriented code.
 
-    ##### Topics
+##### Topics
 
-        * Designing classes and methods with a **Single Responsibility**
-        * Managing **Dependencies**
-        * Creating Flexible **Interfaces**
-        * Reducing costs with **Duck Typing**
-        * Acquiring Behavior through **Inheritance**
-        * Sharing behavior with **modules**
-        * Combining objects with **composition**
-        * Designing cost effective **tests**
+    * Designing classes and methods with a **Single Responsibility**
+    * Managing **Dependencies**
+    * Creating Flexible **Interfaces**
+    * Reducing costs with **Duck Typing**
+    * Acquiring Behavior through **Inheritance*
+    * Sharing behavior with **modules**
+    * Combining objects with **composition**
+    * Designing cost effective **tests**
 
-#### * [Functional Reactive website](http://reactivex.io/)
+#### [Functional Reactive website](http://reactivex.io/)
 
-    Along with this [Javascript specific resource](https://www.learnrxjs.io/), great place to learn about best practices for writing functional (reactive) code and applications.
+Along with this [Javascript specific resource](https://www.learnrxjs.io/), great place to learn about best practices for writing functional (reactive) code and applications.
 
-    ##### Topics
+##### Topics
 
-        * map()
+    * map()
