@@ -78,22 +78,30 @@ There are:
 
 You can also create:
 
-1. Numbered lists
-2. like this
-  1. Nested numbered lists
-  2. are also possible
-    2. where the number doesn't really matter
-  1. just the that it has the two leading whitespaces
+1. Numbered lists like this
+2. Nested numbered lists
+    1. are also possible
+    1. actual number doesn't matter
+    3. Just make sure it has
+    2. four leading whitespaces before the number
 4. and bulleted nested lists
-  * can be created like this
-  * using two spaces before the asterisks
+    * can be created like this
+    * putting four leading whitespaces before the asterisk
 
-   Lastly, if you add a blank line then at least one leading whitespace character on the line after, it will create an indented paragraph (we used three spaces so it would look pretty.)
-   To create a line break in the same `<p>` tag, add two trailing whitespace characters.  
-   (You can't see them on the line above but they are there)
-   Two line breaks will create a new paragraph block same as just hitting enter.
+    Finally, if you add a blank line then four leading whitespace characters on the line after, it will create an indented paragraph.
+5. This lets you get back to your list
 
-And removing any leading space characters will break out of the indented paragraph text.
+    To create a line break in the same `<p>` tag, add two trailing whitespace characters.  
+    (You can't see them on the line above but they are there)
+
+    Two line breaks will create a new paragraph block.
+    Just hitting enter with no whitespaces will continue on the same line.
+
+Removing any leading whitespace characters will let you break out of the indented paragraph text.
+
+This let you:
+
+1. Start another list at one
 
 ```
 There are:
@@ -103,22 +111,30 @@ There are:
 
 You can also create:
 
-1. Numbered lists
-2. like this
-  1. Nested numbered lists
-  2. are also possible
-    2. where the number doesn't really matter
-  1. just the that it has the two leading whitespaces
+1. Numbered lists like this
+2. Nested numbered lists
+    1. are also possible
+    1. actual number doesn't matter
+    3. Just make sure it has
+    2. four leading whitespaces before the number
 4. and bulleted nested lists
-  * can be created like this
-  * using two spaces before the asterisks
+    * can be created like this
+    * putting four leading whitespaces before the asterisk
 
-   Lastly, if you add a blank line then at least one leading whitespace character on the line after, it will create an indented paragraph (we used three spaces so it would look pretty.)
-   To create a line break in the same `<p>` tag, add two trailing whitespace characters.  
-   (You can't see them on the line above but they are there)
-   Two line breaks will create a new paragraph block same as just hitting enter.
+    Finally, if you add a blank line then four leading whitespace characters on the line after, it will create an indented paragraph.
+5. This lets you get back to your list
 
-And removing any leading space characters will break out of the indented paragraph text.
+    To create a line break in the same `<p>` tag, add two trailing whitespace characters.  
+    (You can't see them on the line above but they are there)
+
+    Two line breaks will create a new paragraph block.
+    Just hitting enter with no whitespaces will continue on the same line.
+
+Removing any leading whitespace characters will let you break out of the indented paragraph text.
+
+This let you:
+
+1. Start another list at one
 ```
 
 
@@ -172,46 +188,50 @@ Note: You can escape a single `` character by adding an extra backtick. You can 
 Code blocks are created with three backtick characters.
 
 ```
-I want to have a plain old codeblock so I can show some quick <span>HTML</span> stuff
+I want to show some quick <span>HTML</span> stuff and don't care about syntax highlighting.
 ```
 
-You can even add a syntax to get syntax highlighting for different languages:
+You can get syntax highlighting by adding the name of the language after the 3 backticks.
 
 ```javascript
-const { exampleProp } = this.exampleObject;
+const doSomething = ({ exampleObject }) => {
+  const { exampleProp, anotherProp } = exampleObject;
 
-let result = { data: {} };
+  let result = { data: {} };
 
-try {
-  result = await exampleProp.callMethod();
-} catch (e) {
-  console.log(e.toString());
+  try {
+    result = await exampleProp.callMethod(anotherProp);
+  } catch (e) {
+    console.log(e.toString());
+  }
+
+  return result;
 }
-
-return result.data;
 ```
 
 ``````
 Code blocks are created with three backtick characters.
 
 ```
-I want to have a plain old codeblock so I can show some quick <span>HTML</span> stuff
+I want to show some quick <span>HTML</span> stuff and don't care about syntax highlighting.
 ```
 
-You can even add a syntax to get syntax highlighting for different languages:
+You can get syntax highlighting by adding the name of the language after the 3 backticks.
 
 ```javascript
-const { exampleProp } = this.exampleObject;
+const doSomething = ({ exampleObject }) => {
+  const { exampleProp, anotherProp } = exampleObject;
 
-let result = { data: {} };
+  let result = { data: {} };
 
-try {
-  result = await exampleProp.callMethod();
-} catch (e) {
-  console.log(e.toString());
+  try {
+    result = await exampleProp.callMethod(anotherProp);
+  } catch (e) {
+    console.log(e.toString());
+  }
+
+  return result;
 }
-
-return result.data;
 ```
 ``````
 
@@ -260,12 +280,12 @@ for switching from plain text to
 
 ## Images
 
-You can include an image same as a link, but with a `!` in front. The syntax meaning is a tad different.
+You can include an image too, similar to how you include a URL link, just add a `!` in front. The text passed to the Markdown has a slightly different meaning.
 
 ![Alt text, image can't display!](https://render.bitstrips.com/v2/cpanel/518759c6-a211-42e9-bc02-67ae9e74ebcd-68aa4d21-d563-4ea8-b1d9-28b6c536f8e8-v1.png?transparent=1&palette=1&width=246 "And some title text when hovering")
 
 ```
-You can include an image same as a link, but with a `!` in front. The syntax meaning is a tad different.
+You can include an image too, similar to how you include a URL link, just add a `!` in front. The text passed to the Markdown has a slightly different meaning.
 
 ![Alt text, image can't display!](https://render.bitstrips.com/v2/cpanel/518759c6-a211-42e9-bc02-67ae9e74ebcd-68aa4d21-d563-4ea8-b1d9-28b6c536f8e8-v1.png?transparent=1&palette=1&width=246 "And some title text when hovering")
 ```
