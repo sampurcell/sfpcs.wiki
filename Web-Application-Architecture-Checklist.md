@@ -108,9 +108,9 @@ This will hopeful make coding faster, less painful, more fun as your application
 
 ### **Replacing an existing service, package or functionality with a different one.**
 
-In the future, how hard would it be to swap out a service/methodology/library with a different or slicker one?
+*In the future, how hard would it be to swap out a service/methodology/library with a different or slicker one?*
 
-#### Examples:
+#### Examples
 
 * Switch the database management system the app is using.
     * Move from SQL to NoSQL
@@ -135,6 +135,7 @@ In the future, how hard would it be to swap out a service/methodology/library wi
 Think about unlikely, but possible things that might happen and how your application will handle them.
 
 #### Examples
+
     * User pressed back. Navigates to another tab, logs out, pressed forward again.
     * User double clicks the Buy Now button 10 times after 2 seconds.
     * 10x more people visit the site in the middle of the night.
@@ -145,29 +146,30 @@ Anything that can go wrong will go wrong. You should plan for it.
 
 Think about real-world things that a business, customer or team might ask for. Can you handle changes to those sorts of things easily?
 
-#### Examples:
+#### Examples
 
-* a variable name must be updated everywhere its used on the frontend.
-    * riders now called users
-* Want to keep a user logged in for 7 days instead of 24 hours.
-* Database getting way to big and needs to be split into 2 new tables.
-    * Do we make a new database and get it over with.
-    * Just use a new table in same DB.
-    * Would a new service wrapping the big DB table make the most sense?
-* Yearly marketing campaign has a web service backing it up, and the campaing changes its name from JS Party 2018 to JPParty so name should change in code.
-* Business wants to capture user preferences on the iOS app.
-    * Easy to add an endpoint?
-* Going to Europe and GCRP :(
+    * a variable name must be updated everywhere its used on the frontend.
+        * riders now called users
+    * Want to keep a user logged in for 7 days instead of 24 hours.
+    * Database getting way to big and needs to be split into 2 new tables.
+        * Do we make a new database and get it over with.
+        * Just use a new table in same DB.
+        * Would a new service wrapping the big DB table make the most sense?
+    * Yearly marketing campaign has a web service backing it up, and the campaing changes its name from JS Party 2018 to JPParty so name should change in code.
+    * Business wants to capture user preferences on the iOS app.
+        * Easy to add an endpoint?
+    * Going to Europe and GCRP :(
 
 **TL;DR** *What would happen if every variable had to be removed, added, or renamed? If the data needs to changed in some way, will it be hard or easy?*
 
 This should help you start thinking about composition, duck typing, inheritance, interfaces, etc.
 
-### *Expected errors and unexpected issues*
+### Expected errors and unexpected issues
 
-Think about what would happen if an internal or external service went down. How would the application handle it?
+*Think about what would happen if an internal or external service went down. How would the application handle it?*
 
-#### Examples:
+#### Examples
+
     * Some external API the application uses goes down.
     * The user goes offline while trying to send a message. part of it was cut off on the server.
         * Do we retry?
@@ -183,13 +185,14 @@ Use something like [GRASP](https://en.wikipedia.org/wiki/GRASP_(object-oriented_
 ### Summary
 
 Consider every layer of the application:
+
     #### * Data access layer (persistance layer)
 
         Logging, networking, data persistance and other services required to support the business logic layer.
 
         ##### Responsibilities
 
-        * 
+            * // @todo - Fill this in
 
     #### * Business logic layer (BLL, domain layer)
 
@@ -197,7 +200,7 @@ Consider every layer of the application:
 
         ##### Responsibilities
 
-        * 
+            * // @todo fill this in
 
     #### * Application layer (service layer or GRASP controller layer)
 
@@ -205,7 +208,7 @@ Consider every layer of the application:
 
         ##### Responsibilities
 
-        * 
+            * // todo fill this in
 
     #### * Presentation layer (view layer, DOM layer, UI layer)
 
@@ -213,68 +216,46 @@ Consider every layer of the application:
 
         ##### Responsibilities
 
-        * 
+            * //todo fill this in.
 
 **TL;DR**: *Would it be easy to add/remove/modify/swap this part?* The answer should be as close to **YES** for all of them as possible. Create API between your classes and models also between the different layers of the application.
 
-Additional Resources:
+### Additional Resources:
 
-* [12-factor app](https://12factor.net/)
+#### * [12-factor app](https://12factor.net/)
 
-    A methodology for building software as a service.There are twelve points on the checklist:
-    1. **Codebase**
+    A methodology for building software as a service. There are twelve points on the checklist:
 
-        One codebase tracked in revision control, many deploys.
-
-    2. **Dependencies**
-        
-        Explicitly declare and isolate dependencies.
-
-    3. **Config** 
-        
-        Store config in the environment
-
-    4. **Backing services**
+        1. **Codebase**
+            One codebase tracked in revision control, many deploys.
+        2. **Dependencies**
+            Explicitly declare and isolate dependencies.
+        3. **Config**
+            Store config in the environment
+        4. **Backing services**
+            Treat backing services as attached resources
+        5. **Build, release, run**
+            Strictly separate build and run stages
+        6. **Processes**
+            Execute the app as one or more stateless processes
+        7. **Port binding**
+            Export services via port binding
+        8. **Concurrency**
+            Scale out via the process model
+        9. **Disposability**
+            Maximize robustness with fast startup and graceful shutdown
+        10. **Dev/prod parity**
+            Keep development, staging, and production as similar as possible
+        11. **Logs**
+            Treat logs as event streams
+        12. **Admin processes**
+            Run admin/management tasks as one-off processes
     
-        Treat backing services as attached resources
+#### * [Practical Object Oriented Design in Ruby (pdf)](https://github.com/mattswann/wdi_resources/blob/master/ebooks/Ruby/Practical%20Object-Oriented%20Design%20in%20Ruby%20(POODR).pdf)
 
-    5. **Build, release, run**
+    A great resource for refreshing your knowledge on best practices when writing object-oriented code.
 
-        Strictly separate build and run stages
-
-    6. **Processes**
-
-        Execute the app as one or more stateless processes
-  
-    7. **Port binding**
-
-        Export services via port binding
-
-    8. **Concurrency**
-
-        Scale out via the process model
-  
-    9. **Disposability**
-
-        Maximize robustness with fast startup and graceful shutdown
-
-    10. **Dev/prod parity**
-
-        Keep development, staging, and production as similar as possible
-  
-    11. **Logs**
-
-        Treat logs as event streams
-
-    12. **Admin processes**
-
-        Run admin/management tasks as one-off processes
-    
-* [Practical Object Oriented Design in Ruby (pdf)](https://github.com/mattswann/wdi_resources/blob/master/ebooks/Ruby/Practical%20Object-Oriented%20Design%20in%20Ruby%20(POODR).pdf)
-
-    Great resource for refreshing your knowledge on best practices when writing object oriented code.
-
-    Topics Include:
+    ##### Topics
 
         * Designing classes and methods with a **Single Responsibility**
         * Managing **Dependencies**
@@ -285,9 +266,10 @@ Additional Resources:
         * Combining objects with **composition**
         * Designing cost effective **tests**
 
-* [Functional Reactive website](http://reactivex.io/)
+#### * [Functional Reactive website](http://reactivex.io/)
 
     Along with this [Javascript specific resource](https://www.learnrxjs.io/), great place to learn about best practices for writing functional (reactive) code and applications.
 
-    Topics Include:
+    ##### Topics
+
         * map()
