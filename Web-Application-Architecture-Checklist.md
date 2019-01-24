@@ -268,8 +268,32 @@ A great resource for refreshing your knowledge on best practices when writing ob
 
 #### [Functional Reactive website](http://reactivex.io/)
 
-Along with this [Javascript specific resource](https://www.learnrxjs.io/), great place to learn about best practices for writing functional (reactive) code and applications.
+Along with this [Javascript specific resource](https://www.learnrxjs.io/), great place to learn about best practices for writing functional (reactive) code and applications. Functional reactive programming makes it easy to make pure functions, or functions with minimal side effects. If you put in an input it will be the same output no matter the times you run it.
+
+Below in topics are the basic methods to iterate on a collection and that can be combined to create powerful functionality.
+
+##### Contents
+
+**Javascript Functions**
+
+* `map()` - Iterate over an iterable (e.g. array) and provide a function to apply to each item and return a new projection as the output.
+
+* `filter()` - Iterate over an iterable (e.g. array) and run a function and return an output that is a subset of the original. Examines one value in isolation.
+
+* `reduce()` - Iterates over an iterable (e.g. array) and executes a reducer on each member, returning one output value. Can use an object as the return value to project an object from an array, get a sum, etc. Can examine values in a set. (e.g. *What's the smallest value in this array*
+
+* `concat()` - Merges two or more iterables into one array with all indexes.
+
+**Functional Reactive Functions**
+
+* `concatAll()` - Iterates over an iterable of iterables (e.g. an array of arrays) and returns a flat array with all the values combined. Similar to `concat()` but you can chain onto the results with `map()` and `filter()`.
+
+* `concatMap()` - Combines `concatAll()` and `map()`. Iterates over an array of arrays and applies the `map()` function to each item then combines the nested arrays and returns a flat array. The function passed to `concatMap()` will be run on each item in the root array. It **MUST** return an iterable as its output so the flattening works after.
+
+* `zip()` - Merges two arrays into an array of arrays with the first item coming from the array at argument 1 and the second item coming from array at argument 2. Returns an array where length === minOf(array1.length, array2.length)
 
 ##### Topics
 
-* map()
+* Converting arrays to trees (objects)
+* Converting arrays to deeper trees
+* Observables - Observables:Subscriptions::Events:Handlers - Pushes to observer (like event). Arrays traversal is synchronous and completes. Event traversal is async and never completes. Observable let's it complete. Difference between array and observable is the direction in which the data moves. An observable pushes and an array pulls.
