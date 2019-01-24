@@ -8,7 +8,7 @@ A great way to start off is to ask yourself one (very open-ended) question:
 
 This question can be asked again and again at every step of the development process: while you are architecting the application, before you start coding, during the development timeline, deployment to production, and beyond. 
 
-This will hopeful make coding faster, less painful, more fun as your application grows and priorities shift.
+This will hopefully make coding faster, less painful, more fun as your application grows and priorities shift.
 
 ## Things to Consider
 
@@ -184,7 +184,9 @@ Use something like [GRASP](https://en.wikipedia.org/wiki/GRASP_(object-oriented_
 
 ### Summary
 
-Consider every layer of the application:
+Consider every layer of the application. The 5 layers are listed below. They are the data persistence layer, the business logic, or domain, layer, the application layer and the presentation layer. 
+
+A lot of the time the business logic layer and application layer are together in the application. In MVC, the presenter layer is the represented by the models, connection the business logic layer and UI layer.
 
 #### Data access layer (persistence layer)
 
@@ -192,7 +194,10 @@ Logging, networking, data persistence and other services required to support the
 
 ##### Responsibilities
 
-* // @todo - Fill this in
+* Logging
+* Networking
+* Data persistence
+* // @todo - More?
 
 #### Business logic layer (BLL, domain layer)
 
@@ -200,15 +205,18 @@ Encoding real-world business rules that determine how data can be created, store
 
 ##### Responsibilities
 
-* // @todo fill this in
+* Handle real-world business rules.
+* Technology-insensitive so a company can change but rules are reusable.
+* // @todo - More?
 
 #### Application layer (service layer or GRASP controller layer)
 
-This layer will handle the business logic layer talking with client. It sits closest to the user outside of presentation.
+This layer will handle the business logic layer talking with the client. It sits closest to the user outside of presentation.
 
 ##### Responsibilities
 
-* // @todo - Fill this in
+* Communication between UI and BLL.
+* // @todo - More?
 
 #### Presentation layer (view layer, DOM layer, UI layer)
 
@@ -216,7 +224,9 @@ Handles the UI, user interactions on the client side mostly (unless its *Isomorp
 
 ##### Responsibilities
 
-* // @todo - Fill this in.
+* User interactions
+* API between user and application
+* // @todo - More?
 
 **TL;DR**: *Would it be easy to add/remove/modify/swap this part?* The answer should be as close to **YES** for all of them as possible. Create API between your classes and models also between the different layers of the application.
 
