@@ -103,10 +103,11 @@ Smoke testing is sort of different from Unit Testing, but Jest uses the term in 
 ##### Example
 
 ```javascript
+
 import ReactDOM from ‘react-dom’;
 import Category from ‘../components/Category’;
 
-…
+...
 
   it('renders without crashing', () => {
     // Stub some test props in the setup() method
@@ -119,7 +120,8 @@ import Category from ‘../components/Category’;
     ReactDOM.render(<Category {…testProps} />, div);
   });
 
-…
+...
+
 ```
 
 #### DOM testing
@@ -200,6 +202,7 @@ Note: As of Enzyme v3, the shallow API does call React's lifecycle methods, such
 	});
 
 ...
+
 ```
 
 `mount()`
@@ -245,6 +248,7 @@ The next type of testing for React applications are snapshot tests. They are us
 For example here's a test for some user object: 
 
 ```javascript
+
 ...
 
 it('will check the matchers and pass', () => {
@@ -258,7 +262,7 @@ it('will check the matchers and pass', () => {
   // Generate your snapshot and make your assertions.
   // This is saying that you want this user object to always have a createdAt property that’s a Date,
   // And an id that's always a number.
-  // This lets the snapshot test pass even if the id is dynamic and will change to some other number the next time you run the tests.
+  // This lets the snapshot test pass even if the id is dynamic and will change as you run the tests.
   expect(user).toMatchSnapshot({
     createdAt: expect.any(Date),
     id: expect.any(Number),
@@ -266,6 +270,7 @@ it('will check the matchers and pass', () => {
 });
 
 ...
+
 ```
 
 Generally, though, you can usually just use snapshot tests when unit testing React components. A typical snapshot test case for an application renders a UI component, takes a "screenshot", then compares it to a reference "image" stored alongside the test. This image is generally a JSON object.
@@ -280,12 +285,14 @@ The key things to remember when writing snapshot tests are:
 Let's look at a snapshot example:
 
 ```javascript
+
 import React from 'react';
 
 // This package is imported so you can render the component before converting to JSON for comparison.
 import renderer from 'react-test-renderer';
 
 describe('Category component’, () => {
+
 // DOM and Smoke Tests
 
 ...
@@ -307,7 +314,9 @@ expect(tree).toMatchSnapshot();
 });
 
 ...
+
 }
+
 ```
 
 You can do a lot more with snapshot testing. You can look at the React tutorial on Jest's website for a more complex example.
@@ -326,6 +335,7 @@ Test different states of the UI based on props. If your Component has a prop cal
 ##### Example
 
 ```javascript
+
 ...
 
 	it('should have a loading state before the initial data fetch’, () => {
@@ -344,6 +354,7 @@ Test different states of the UI based on props. If your Component has a prop cal
 	  });
 
 ...
+
 ```
 
 Or if your component has child components based on one of its props, test that there are the correct number of child components. Leave testing what's inside of the child components their respective unit tests. So, say you are writing tests for a RegionContainer component, and it has a prop called regions which is an array of strings with region names. And RegionContainer renders a Region component for every region in the array. In the test you could create test props with, say, 3 regions, shallow render the component, passing in your test props. Then write an assertion and verify that the correct number child Region components were rendered with the shallow method.
@@ -351,6 +362,7 @@ Or if your component has child components based on one of its props, test that t
 ##### Example
 
 ``` javascript
+
 ...
 
 	it('should set the selected prop for a Region component to true when in the array of a Category component’s regions prop’, () => {
@@ -365,6 +377,7 @@ Or if your component has child components based on one of its props, test that t
 	  });
 
 ...
+
 ```
 
 Test each case of every React component method. It could be a functional stateless component or a Javascript class that extends React.Component().  For example, if your component has an `onClick()` method that toggles the elements disabled state, then makes an AJAX call using an action creator function that's passed in as a prop, toggles the disabled state when the request gets a response, and finally displays some HTML on success or some other HTML on error, you would want to test all those scenarios.
@@ -372,6 +385,7 @@ Test each case of every React component method. It could be a functional statele
 ##### Example
 
 ```javascript
+
 ...	
 
 	it('should call clickHandler when the button is clicked’, () => {
@@ -402,6 +416,7 @@ Test each case of every React component method. It could be a functional statele
 	});
 
 ...
+
 ```
 
 // todo - Add more examples and ways of testing components.
@@ -415,6 +430,7 @@ The testing philosophy is similar. Write a test case for each action creator tha
 #### Example
 
 ```javascript
+
 // Import your reducer
 import regions from '../../reducers/regions’;
 
@@ -473,6 +489,7 @@ describe(‘Regions reducer', () => {
 });
 
 ...
+
 ```
 
 ### Action creator tests
@@ -494,6 +511,7 @@ The steps would be:
 ##### Example
 
 ```javascript
+
 // Import statements
 ...
 
@@ -549,11 +567,12 @@ describe('actions', () => {
 // Async action creator tests
 
 ...
+
 ```
 
 #### Asynchronous action creators
 
-Async action creators are a little trickier, but still the same basic idea. For discussing async tests, we'll use the Redux Thunk async action creator middleware to do that . When writing async action creator tests, it's best to completely mock the Redux store. You can apply the middleware to a mock store using redux-mock-store. You can also use fetch-mock to mock the HTTP requests or mock window.fetch() so it returns a mock response. This helps make your test deterministic.
+Async action creators are a little trickier, but still the same basic idea. For discussing async tests, we'll use the Redux Thunk async action creator middleware to do that. When writing async action creator tests, it's best to completely mock the Redux store. You can apply the middleware to a mock store using redux-mock-store. You can also use fetch-mock to mock the HTTP requests or mock window.fetch() so it returns a mock response. This helps make your test deterministic.
 
 Here are the steps to follow to test an async action creator:
 
@@ -574,6 +593,7 @@ Here are the steps to follow to test an async action creator:
 ##### Example
 
 ```javascript
+
 // Import configure mock store to setup the mock store for your tests correctly.
 import configureMockStore from 'redux-mock-store';
 
@@ -718,6 +738,7 @@ describe('async actions', () => {
 });
 
 ...
+
 ```
 
 ## Unit test file structure
@@ -729,11 +750,12 @@ We’d have a top-level describe() block called Region, and that could have so
 ### Example
 
 ```javascript
+
 // Import stuff
 
 ...
 
-//Setup stuff
+// Setup stuff
 
 ...
 
@@ -742,25 +764,25 @@ describe("Region component", () => {
 	// I'm run first before any tests are run.
 	console.log('1. Starting region component tests. In Region component describe block. I'm run first before all the tests.');
 
-	beforeAll() {
+	beforeAll(() => {
 		// I’m run once before all the tests in the Region component describe block.
 		console.log('4. In beforeAll() in Region component describe block.')
-	}
+	});
 
-	beforeEach() {
+	beforeEach(() => {
 		// 6./10. I’m run before each test in the Region component describe block
 		console.log('In beforeEach() in the Region component describe block');
-	}
+	});
 
-	afterEach() {
+	afterEach(() => {
 		// I’m run after each test in the Region component describe block
 		console.log('9./14. In afterEach() of Region component describe block.');
-	}
+	});
 
-	afterAll() {
+	afterAll(() => {
 		// I’m run once after all the tests in the Region component describe block.
 		console.log('16. In afterAll() of the Region component describe block');
-	}
+	});
 
 	describe("Snapshot tests", () => {
 		// I’m also run before all the tests in this file
@@ -776,17 +798,17 @@ describe("Region component", () => {
 			console.log('7. Inside the beforeEach() of the Snapshot tests describe block');
 		});
 
-		it("does something" => {
+		it("does something", () => {
 			// I'm a test and I run after the applicable beforeAll()s and beforeEach()s
 			console.log('8. Inside a test in the Snapshot tests describe block.');
 	
 			...
+                });
     	});
 
-		...
-	});
+	...
 
-	describe("DOM tests", {
+	describe("DOM tests", () => {
 		beforeEach(() => {
 			// I'm run before each test in only the DOM tests describe block
 			console.log('11. Inside a test in the DOM tests describe block.');
@@ -803,12 +825,12 @@ describe("Region component", () => {
 		});
 	
 		// All your DOM test it blocks.
-		it("does something" => {
+		it('does something', () => {
 			// I'm an actual test and run after the applicable beforeAll()s and beforeEach()s
 			console.log('12. Inside a test in the DOM tests describe block.');
 	
 			...
-    	});
+		});
 
 		...
 
@@ -835,22 +857,24 @@ This guide is just some Jest testing best practices, and examples to help you ge
 
 Helpful topics you can find in these docs:
 
-Mocking functions (deterministic)
-Using matchers - (deterministic)
-More Examples of testing async code.
-ES6 Class Mocks (useful for all other classes that are not components, reducers and action creators)
-Using with web pack (we do a lot of web pack)
-Bypassing module mocks (sometimes we don’t want to mock one method of a mocked object)
-DOM manipulation (the frontend uses a lot of DOM)
-React Framework guide (we use react)
-Testing Redux functionality
-On the Redux sight, there are a lot more Redux test examples for things like higher-order connected components, etc.
+* Mocking functions (deterministic)
+* Using matchers - (deterministic)
+* More Examples of testing async code.
+* ES6 Class Mocks (useful for all other classes that are not components, reducers and action creators)
+* Using with web pack (we do a lot of web pack)
+* Bypassing module mocks (sometimes you don’t want to mock one method of a mocked object)
+* DOM manipulation (the frontend uses a lot of DOM)
+* React Framework guide 
+* Testing Redux functionality
+
+On the Redux site, there are a lot more Redux test examples for things like higher-order connected components, etc.
 
 // @todo - Add other great resources and examples for Jest.
 
 
 # Backend Unit Testing with Mocha/Sinon/Chai
-Introduction
+
+##Introduction
 
 // @todo - Fill this in
 
